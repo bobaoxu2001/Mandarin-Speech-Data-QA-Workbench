@@ -126,6 +126,10 @@ def make_review_case(row: dict, case_number: int, tsv_path: Path, clips_dir: Pat
         "final_quality_score": 3.5,
         "reviewer_decision": "Needs second review",
         "recommended_action": "Open the local clip, complete human QA notes, then update confidence, score, and decision.",
+        "audio_review_status": "metadata_only_starter_review",
+        "local_audio_played": False,
+        "listening_review_summary": "No local audio playback has been documented yet; this generated case is a starter record for human review.",
+        "review_limitations": "Final acoustic judgment, pronunciation notes, prosody notes, and audio-quality score require local playback of the Common Voice clip.",
     }
 
 

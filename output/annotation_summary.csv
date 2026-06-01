@@ -1,23 +1,26 @@
 metric,value,notes
 total_cases,45,
-average_quality_score,4.10,Scale: 1 low quality to 5 high quality
-low_confidence_cases,11,MSQA_008; MSQA_009; MSQA_010; MSQA_014; MSQA_025; MSQA_027; MSQA_028; PUBLIC_004; PUBLIC_007; PUBLIC_012; PUBLIC_015
+average_quality_score,4.11,Scale: 1 low quality to 5 high quality
+low_confidence_cases,10,MSQA_008; MSQA_009; MSQA_010; MSQA_014; MSQA_025; MSQA_027; MSQA_028; PUBLIC_007; PUBLIC_012; PUBLIC_015
 second_review_queue,6,MSQA_009; MSQA_010; MSQA_014; MSQA_027; PUBLIC_007; PUBLIC_015
+completed_local_review_count,5,Public dataset cases with documented local playback review
 decision::Accept with minor notes,24,Reviewer final decision
 decision::Revise transcript,8,Reviewer final decision
 decision::Accept,7,Reviewer final decision
 decision::Needs second review,6,Reviewer final decision
 dataset_group::synthetic,30,Synthetic vs public dataset extension
 dataset_group::public_common_voice,15,Synthetic vs public dataset extension
+audio_review_status::metadata_only_starter_review,10,Public dataset audio review status
+audio_review_status::completed_local_review,5,Public dataset audio review status
 severity::public_review,15,Case severity label
 severity::minor,13,Case severity label
 severity::moderate,10,Case severity label
 severity::major,5,Case severity label
 severity::none,2,Case severity label
 error_type::public_dataset_review,15,Annotation or inferred public-review category
-error_type::audio_quality,13,Annotation or inferred public-review category
+error_type::audio_quality,12,Annotation or inferred public-review category
+error_type::pronunciation_or_tone,10,Annotation or inferred public-review category
 error_type::accent_or_variation,9,Annotation or inferred public-review category
-error_type::pronunciation_or_tone,7,Annotation or inferred public-review category
 error_type::named_entity,6,Annotation or inferred public-review category
 error_type::background_noise,6,Annotation or inferred public-review category
 error_type::code_switching_format,4,Annotation or inferred public-review category
@@ -27,7 +30,7 @@ error_type::punctuation,3,Annotation or inferred public-review category
 error_type::southern_accent_feature,2,Annotation or inferred public-review category
 error_type::muffled_speech,2,Annotation or inferred public-review category
 error_type::fast_speech,2,Annotation or inferred public-review category
-error_type::second_review_risk,2,Annotation or inferred public-review category
+error_type::prosody_review,2,Annotation or inferred public-review category
 error_type::regional_accent_feature,1,Annotation or inferred public-review category
 error_type::northern_rhotacization,1,Annotation or inferred public-review category
 error_type::colloquial_particle,1,Annotation or inferred public-review category
@@ -67,5 +70,3 @@ error_type::technical_term,1,Annotation or inferred public-review category
 error_type::remote_meeting_lag,1,Annotation or inferred public-review category
 error_type::background_music,1,Annotation or inferred public-review category
 error_type::commercial_phrase,1,Annotation or inferred public-review category
-error_type::ambiguity_or_low_confidence,1,Annotation or inferred public-review category
-error_type::prosody_review,1,Annotation or inferred public-review category

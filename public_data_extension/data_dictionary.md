@@ -24,6 +24,10 @@ The public dataset extension uses Common Voice-style fields plus reviewer QA fie
 - `final_quality_score`: Overall quality from 1 to 5.
 - `reviewer_decision`: One of `Accept`, `Accept with minor notes`, `Revise transcript`, `Needs second review`, or `Reject audio sample`.
 - `recommended_action`: Concrete QA action for the sample.
+- `audio_review_status`: `completed_local_review` when local playback has been documented, or `metadata_only_starter_review` when the committed record is a starter review.
+- `local_audio_played`: Boolean indicating whether the reviewer documented local playback for this case.
+- `listening_review_summary`: Short summary of what the reviewer heard, or a note that playback is still required.
+- `review_limitations`: Responsible-use note explaining what remains unverified, especially when raw audio is not committed.
 
 ## Notes
 

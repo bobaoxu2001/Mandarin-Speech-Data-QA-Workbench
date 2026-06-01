@@ -54,7 +54,8 @@ Common Voice is used because it provides public speech recordings and transcript
 This extension keeps the project lightweight and responsible:
 
 - Raw audio clips are not committed to GitHub.
-- The repo includes metadata, local clip path placeholders, review examples, and reproducible download/sample instructions.
+- The repo includes 30 synthetic controlled QA cases, 15 public-data review templates, and 5 locally reviewed Common Voice-style cases documented without committing raw audio.
+- The public-data examples include metadata, local clip path placeholders, review status, listening summaries, review limitations, and reproducible download/sample instructions.
 - `src/prepare_common_voice_sample.py` can regenerate a 15-case local review manifest from a downloaded `validated.tsv`.
 - Synthetic and public dataset examples are clearly separated.
 - License, source, limitations, and responsible use are documented in `public_data_extension/license_notes.md`.

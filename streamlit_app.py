@@ -72,6 +72,16 @@ def accent_options(cases: list[dict]) -> list[str]:
     return sorted(options)
 
 
+def audio_review_status_options(cases: list[dict]) -> list[str]:
+    return sorted(
+        {
+            case["audio_review_status"]
+            for case in cases
+            if "audio_review_status" in case
+        }
+    )
+
+
 def case_score(case: dict) -> float:
     return float(case["final_quality_score"])
 
@@ -160,6 +170,10 @@ def main() -> None:
         "Accent / dialect background",
         options=accent_options(cases),
     )
+    selected_audio_statuses = st.sidebar.multiselect(
+        "Public audio review status",
+        options=audio_review_status_options(cases),
+    )
 
     filtered_cases = []
     for case in cases:
@@ -178,6 +192,9 @@ def main() -> None:
         )
         if selected_accents and accent_value not in selected_accents:
             continue
+        if selected_audio_statuses:
+            if case.get("audio_review_status") not in selected_audio_statuses:
+                continue
         filtered_cases.append(case)
 
     dist_col, err_col = st.columns(2)
@@ -204,6 +221,7 @@ def main() -> None:
                     "confidence": case["reviewer_confidence"],
                     "score": case["final_quality_score"],
                     "severity": case.get("severity", "public_review"),
+                    "audio_review_status": case.get("audio_review_status", "synthetic_case"),
                 }
                 for case in low_confidence
             ],
@@ -260,6 +278,8 @@ def main() -> None:
         st.write(f"**Locale:** {selected_case['locale']}")
         st.write(f"**Clip reference:** `{selected_case['clip_id_or_local_path']}`")
         st.write(f"**Speaker metadata:** {selected_case['speaker_metadata_if_available']}")
+        st.write(f"**Audio review status:** `{selected_case['audio_review_status']}`")
+        st.write(f"**Local audio played:** {selected_case['local_audio_played']}")
 
         audio_path = resolve_audio_path(selected_case["clip_id_or_local_path"])
         if audio_path.exists():
@@ -290,6 +310,8 @@ def main() -> None:
         st.write(f"**Accent / variation:** {selected_case['accent_or_variation_notes']}")
         st.write(f"**Audio quality:** {selected_case['audio_quality_notes']}")
         st.write(f"**Recording condition:** {selected_case['noise_or_recording_condition']}")
+        st.write(f"**Listening summary:** {selected_case['listening_review_summary']}")
+        st.write(f"**Review limitations:** {selected_case['review_limitations']}")
         st.write(f"**Recommended action:** {selected_case['recommended_action']}")
 
 

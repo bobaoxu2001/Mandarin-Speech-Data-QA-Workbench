@@ -61,6 +61,10 @@ PUBLIC_REQUIRED_FIELDS = {
     "final_quality_score",
     "reviewer_decision",
     "recommended_action",
+    "audio_review_status",
+    "local_audio_played",
+    "listening_review_summary",
+    "review_limitations",
 }
 
 
@@ -142,6 +146,7 @@ def normalize_public_case(case: dict, index: int) -> dict:
         "final_quality_score": float(case["final_quality_score"]),
         "severity": "public_review",
         "error_types": infer_public_error_types(case),
+        "audio_review_status": case["audio_review_status"],
     }
 
 
@@ -167,6 +172,11 @@ def write_summary(cases: list[dict], error_counts: Counter) -> None:
 
         decision_counts = Counter(case["reviewer_decision"] for case in cases)
         dataset_counts = Counter(case["dataset_group"] for case in cases)
+        public_status_counts = Counter(
+            case["audio_review_status"]
+            for case in cases
+            if case["dataset_group"] == "public_common_voice"
+        )
         severity_counts = Counter(case["severity"] for case in cases)
         low_confidence_cases = [
             case["case_id"] for case in cases if float(case["reviewer_confidence"]) < 0.85
@@ -200,6 +210,13 @@ def write_summary(cases: list[dict], error_counts: Counter) -> None:
                 "notes": "; ".join(second_review_cases),
             }
         )
+        writer.writerow(
+            {
+                "metric": "completed_local_review_count",
+                "value": public_status_counts.get("completed_local_review", 0),
+                "notes": "Public dataset cases with documented local playback review",
+            }
+        )
 
         for decision, count in decision_counts.most_common():
             writer.writerow(
@@ -216,6 +233,15 @@ def write_summary(cases: list[dict], error_counts: Counter) -> None:
                     "metric": f"dataset_group::{dataset_group}",
                     "value": count,
                     "notes": "Synthetic vs public dataset extension",
+                }
+            )
+
+        for status, count in public_status_counts.most_common():
+            writer.writerow(
+                {
+                    "metric": f"audio_review_status::{status}",
+                    "value": count,
+                    "notes": "Public dataset audio review status",
                 }
             )
 
@@ -241,6 +267,11 @@ def write_summary(cases: list[dict], error_counts: Counter) -> None:
 def print_report(cases: list[dict], error_counts: Counter) -> None:
     decision_counts = Counter(case["reviewer_decision"] for case in cases)
     dataset_counts = Counter(case["dataset_group"] for case in cases)
+    public_status_counts = Counter(
+        case["audio_review_status"]
+        for case in cases
+        if case["dataset_group"] == "public_common_voice"
+    )
     low_confidence = [
         case for case in cases if float(case["reviewer_confidence"]) < 0.85
     ]
@@ -266,6 +297,10 @@ def print_report(cases: list[dict], error_counts: Counter) -> None:
     print("\nCount by reviewer decision:")
     for decision, count in decision_counts.most_common():
         print(f"- {decision}: {count}")
+
+    print("\nCount by public audio review status:")
+    for status, count in public_status_counts.most_common():
+        print(f"- {status}: {count}")
 
     print("\nCount by error type:")
     for error_type, count in error_counts.most_common():
