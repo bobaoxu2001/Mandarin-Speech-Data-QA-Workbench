@@ -1,0 +1,31 @@
+audio_id,primary_issue,severity,reviewer_confidence,final_quality_score,reviewer_decision,recommended_action
+MSQA_001,clean_standard_mandarin,none,0.98,5.0,Accept,Use as high-quality reference sample
+MSQA_002,polite_service_clean,none,0.97,5.0,Accept,Accept as clean service-dialogue example
+MSQA_003,mild_southwestern_accent,minor,0.93,4.5,Accept with minor notes,Retain accent note
+MSQA_004,southern_accent_named_entity,minor,0.91,4.3,Accept with minor notes,Retain named-entity and accent notes
+MSQA_005,northern_rhotacization,minor,0.90,4.1,Accept with minor notes,Keep audible erhua
+MSQA_006,code_switching_format,minor,0.95,4.6,Accept with minor notes,Normalize English token spacing
+MSQA_007,code_switching_background_noise,minor,0.92,4.2,Accept with minor notes,Keep code-switching and noise notes
+MSQA_008,noisy_omitted_location,major,0.78,3.2,Revise transcript,Add missing Exit A
+MSQA_009,overlapping_speech_diarization,major,0.74,3.0,Needs second review,Confirm speaker attribution
+MSQA_010,muffled_medical_instruction,major,0.68,2.8,Needs second review,Confirm action-critical final word
+MSQA_011,filler_pause_punctuation,minor,0.96,4.7,Accept with minor notes,Add punctuation around filler
+MSQA_012,repetition_false_start,moderate,0.94,4.0,Revise transcript,Restore audible repetition
+MSQA_013,frustrated_emotional_tone,minor,0.95,4.5,Accept with minor notes,Preserve emotion/prosody note
+MSQA_014,sarcasm_pragmatic_meaning,moderate,0.83,3.8,Needs second review,Confirm sarcasm annotation
+MSQA_015,imperative_punctuation,moderate,0.91,4.0,Revise transcript,Change question mark to period
+MSQA_016,mispronunciation_recoverable,minor,0.88,4.0,Accept with minor notes,Annotate pronunciation issue
+MSQA_017,tone_confusion_homophone,moderate,0.86,3.9,Accept with minor notes,Retain tone-confusion note
+MSQA_018,fast_speech_boundary,minor,0.87,4.1,Accept with minor notes,Use as boundary example
+MSQA_019,bilingual_named_entities,minor,0.96,4.7,Accept with minor notes,Format English name consistently
+MSQA_020,domain_homophone,moderate,0.89,4.0,Accept with minor notes,Retain domain-term note
+MSQA_021,address_number_format,moderate,0.93,4.2,Revise transcript,Normalize digits and date
+MSQA_022,compressed_call_center_audio,minor,0.96,4.6,Accept,Accept with call-audio note
+MSQA_023,colloquial_context_noise,minor,0.92,4.2,Accept with minor notes,Retain cultural/context note
+MSQA_024,wake_word_homophone,major,0.90,3.7,Revise transcript,Correct assistant wake-word spelling
+MSQA_025,multi_turn_packet_loss,moderate,0.81,3.6,Revise transcript,Restore clipped acknowledgment
+MSQA_026,ambiguous_scheduling_intent,moderate,0.93,3.8,Accept with minor notes,Flag underspecified intent
+MSQA_027,truncated_partial_utterance,major,0.72,2.5,Needs second review,Escalate and consider rejection
+MSQA_028,kitchen_noise_muffled_word,moderate,0.84,3.7,Accept with minor notes,Accept with noisy-environment tag
+MSQA_029,technical_code_switching,minor,0.95,4.5,Accept with minor notes,Normalize English token spacing
+MSQA_030,fast_livestream_commercial_speech,moderate,0.88,3.9,Accept with minor notes,Accept with segmentation note

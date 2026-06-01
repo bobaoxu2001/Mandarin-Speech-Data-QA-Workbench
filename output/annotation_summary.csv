@@ -1,0 +1,60 @@
+metric,value,notes
+total_cases,30,
+average_quality_score,4.04,Scale: 1 low quality to 5 high quality
+low_confidence_cases,7,MSQA_008; MSQA_009; MSQA_010; MSQA_014; MSQA_025; MSQA_027; MSQA_028
+second_review_queue,4,MSQA_009; MSQA_010; MSQA_014; MSQA_027
+decision::Accept with minor notes,17,Reviewer final decision
+decision::Revise transcript,6,Reviewer final decision
+decision::Needs second review,4,Reviewer final decision
+decision::Accept,3,Reviewer final decision
+severity::minor,13,Case severity label
+severity::moderate,10,Case severity label
+severity::major,5,Case severity label
+severity::none,2,Case severity label
+error_type::background_noise,6,Synthetic annotation category
+error_type::named_entity,4,Synthetic annotation category
+error_type::code_switching_format,4,Synthetic annotation category
+error_type::omission,4,Synthetic annotation category
+error_type::punctuation,3,Synthetic annotation category
+error_type::southern_accent_feature,2,Synthetic annotation category
+error_type::muffled_speech,2,Synthetic annotation category
+error_type::fast_speech,2,Synthetic annotation category
+error_type::regional_accent_feature,1,Synthetic annotation category
+error_type::northern_rhotacization,1,Synthetic annotation category
+error_type::colloquial_particle,1,Synthetic annotation category
+error_type::token_boundary,1,Synthetic annotation category
+error_type::overlapping_speech,1,Synthetic annotation category
+error_type::speaker_attribution,1,Synthetic annotation category
+error_type::segmentation,1,Synthetic annotation category
+error_type::low_volume,1,Synthetic annotation category
+error_type::filler,1,Synthetic annotation category
+error_type::pause_boundary,1,Synthetic annotation category
+error_type::repetition,1,Synthetic annotation category
+error_type::false_start,1,Synthetic annotation category
+error_type::emotion_tone,1,Synthetic annotation category
+error_type::sarcasm,1,Synthetic annotation category
+error_type::pragmatic_meaning,1,Synthetic annotation category
+error_type::prosody_annotation,1,Synthetic annotation category
+error_type::intonation_mismatch,1,Synthetic annotation category
+error_type::mispronunciation,1,Synthetic annotation category
+error_type::tone_confusion_risk,1,Synthetic annotation category
+error_type::homophone_contrast,1,Synthetic annotation category
+error_type::unclear_word_boundary,1,Synthetic annotation category
+error_type::homophone_ambiguity,1,Synthetic annotation category
+error_type::domain_term,1,Synthetic annotation category
+error_type::number_format,1,Synthetic annotation category
+error_type::address,1,Synthetic annotation category
+error_type::call_center_compression,1,Synthetic annotation category
+error_type::colloquial_expression,1,Synthetic annotation category
+error_type::wake_word,1,Synthetic annotation category
+error_type::multi_turn_context,1,Synthetic annotation category
+error_type::call_quality,1,Synthetic annotation category
+error_type::ambiguous_intent,1,Synthetic annotation category
+error_type::time_reference,1,Synthetic annotation category
+error_type::truncated_audio,1,Synthetic annotation category
+error_type::partial_word,1,Synthetic annotation category
+error_type::ellipsis,1,Synthetic annotation category
+error_type::technical_term,1,Synthetic annotation category
+error_type::remote_meeting_lag,1,Synthetic annotation category
+error_type::background_music,1,Synthetic annotation category
+error_type::commercial_phrase,1,Synthetic annotation category
