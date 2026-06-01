@@ -8,19 +8,53 @@ import streamlit as st
 
 
 ROOT = Path(__file__).resolve().parent
-DATA_PATH = ROOT / "data" / "sample_audio_annotations.jsonl"
+SYNTHETIC_DATA_PATH = ROOT / "data" / "sample_audio_annotations.jsonl"
+PUBLIC_DATA_PATH = ROOT / "public_data_extension" / "real_audio_review_sample.jsonl"
 
 
 @st.cache_data
-def load_cases() -> list[dict]:
-    with DATA_PATH.open("r", encoding="utf-8") as file:
+def load_jsonl(path: Path) -> list[dict]:
+    with path.open("r", encoding="utf-8") as file:
         return [json.loads(line) for line in file if line.strip()]
 
 
-def flatten_error_types(cases: list[dict]) -> Counter:
+def public_note_categories(case: dict) -> list[str]:
+    categories = ["public_dataset_review"]
+    fields = [
+        "transcript_review_notes",
+        "pronunciation_review_notes",
+        "prosody_review_notes",
+        "accent_or_variation_notes",
+        "audio_quality_notes",
+        "noise_or_recording_condition",
+    ]
+    text = " ".join(case.get(field, "") for field in fields).lower()
+    mapping = {
+        "number": "number/date normalization",
+        "digit": "number/date normalization",
+        "date": "number/date normalization",
+        "named entity": "named entity",
+        "accent": "accent/variation",
+        "tone": "pronunciation/tone",
+        "pronunciation": "pronunciation/tone",
+        "prosody": "prosody",
+        "audio": "audio quality",
+        "noise": "audio quality",
+        "unclear": "ambiguity",
+    }
+    for keyword, category in mapping.items():
+        if keyword in text and category not in categories:
+            categories.append(category)
+    return categories
+
+
+def flatten_categories(cases: list[dict], public_view: bool = False) -> Counter:
     counter: Counter = Counter()
     for case in cases:
-        counter.update(case["error_types"])
+        if "error_types" in case:
+            counter.update(case["error_types"])
+        elif public_view:
+            counter.update(public_note_categories(case))
     return counter
 
 
@@ -29,7 +63,39 @@ def decision_distribution(cases: list[dict]) -> Counter:
 
 
 def accent_options(cases: list[dict]) -> list[str]:
-    return sorted({case["accent_or_dialect_background"] for case in cases})
+    options = set()
+    for case in cases:
+        if "accent_or_dialect_background" in case:
+            options.add(case["accent_or_dialect_background"])
+        elif "accent_or_variation_notes" in case:
+            options.add(case["accent_or_variation_notes"])
+    return sorted(options)
+
+
+def case_score(case: dict) -> float:
+    return float(case["final_quality_score"])
+
+
+def case_confidence(case: dict) -> float:
+    return float(case["reviewer_confidence"])
+
+
+def resolve_audio_path(reference: str) -> Path:
+    path = Path(reference)
+    if path.is_absolute():
+        return path
+    return ROOT / reference
+
+
+def synthetic_case_label(case: dict) -> str:
+    return f"{case['audio_id']} | {case['reviewer_decision']} | score {case['final_quality_score']}"
+
+
+def public_case_label(index: int, case: dict) -> str:
+    return (
+        f"PUBLIC_{index:03d} | {case['reviewer_decision']} | "
+        f"score {case['final_quality_score']}"
+    )
 
 
 def main() -> None:
@@ -38,21 +104,38 @@ def main() -> None:
         layout="wide",
     )
 
-    cases = load_cases()
-    error_counts = flatten_error_types(cases)
+    synthetic_cases = load_jsonl(SYNTHETIC_DATA_PATH)
+    public_cases = load_jsonl(PUBLIC_DATA_PATH)
+
+    view_mode = st.sidebar.radio(
+        "Dataset view",
+        ["Synthetic QA Cases", "Public Dataset Review Cases", "Combined View"],
+    )
+
+    if view_mode == "Synthetic QA Cases":
+        cases = synthetic_cases
+        public_view = False
+    elif view_mode == "Public Dataset Review Cases":
+        cases = public_cases
+        public_view = True
+    else:
+        cases = synthetic_cases + public_cases
+        public_view = False
+
+    error_counts = flatten_categories(cases, public_view=True)
     decisions = decision_distribution(cases)
 
     st.title("Mandarin Speech Data QA Workbench")
     st.caption(
-        "Synthetic portfolio workflow for Mandarin speech/audio QA, transcription review, "
-        "pronunciation/prosody evaluation, and human-in-the-loop annotation decisions."
+        "Portfolio workflow for Mandarin speech/audio QA, combining controlled synthetic "
+        "coverage with a lightweight public-data review extension for Mozilla Common Voice."
     )
 
     metric_cols = st.columns(4)
     metric_cols[0].metric("Total cases", len(cases))
     metric_cols[1].metric(
         "Average score",
-        f"{sum(float(case['final_quality_score']) for case in cases) / len(cases):.2f}",
+        f"{sum(case_score(case) for case in cases) / len(cases):.2f}",
     )
     metric_cols[2].metric(
         "Second-review queue",
@@ -60,7 +143,7 @@ def main() -> None:
     )
     metric_cols[3].metric(
         "Low-confidence cases",
-        sum(1 for case in cases if float(case["reviewer_confidence"]) < 0.85),
+        sum(1 for case in cases if case_confidence(case) < 0.85),
     )
 
     st.sidebar.header("Filters")
@@ -69,8 +152,8 @@ def main() -> None:
         options=sorted(decisions),
         default=sorted(decisions),
     )
-    selected_errors = st.sidebar.multiselect(
-        "Error type",
+    selected_categories = st.sidebar.multiselect(
+        "Error / review category",
         options=sorted(error_counts),
     )
     selected_accents = st.sidebar.multiselect(
@@ -82,9 +165,18 @@ def main() -> None:
     for case in cases:
         if case["reviewer_decision"] not in selected_decisions:
             continue
-        if selected_errors and not set(selected_errors).intersection(case["error_types"]):
+        categories = (
+            case.get("error_types", [])
+            if "error_types" in case
+            else public_note_categories(case)
+        )
+        if selected_categories and not set(selected_categories).intersection(categories):
             continue
-        if selected_accents and case["accent_or_dialect_background"] not in selected_accents:
+        accent_value = case.get(
+            "accent_or_dialect_background",
+            case.get("accent_or_variation_notes", ""),
+        )
+        if selected_accents and accent_value not in selected_accents:
             continue
         filtered_cases.append(case)
 
@@ -93,25 +185,25 @@ def main() -> None:
         st.subheader("Decision Distribution")
         st.bar_chart(dict(decision_distribution(filtered_cases)))
     with err_col:
-        st.subheader("Error Distribution")
-        st.bar_chart(dict(flatten_error_types(filtered_cases).most_common(15)))
+        st.subheader("Error / Review Category Distribution")
+        st.bar_chart(dict(flatten_categories(filtered_cases, public_view=True).most_common(15)))
 
     st.subheader("Low-Confidence Review Queue")
     low_confidence = [
         case
         for case in filtered_cases
-        if float(case["reviewer_confidence"]) < 0.85
+        if case_confidence(case) < 0.85
         or case["reviewer_decision"] == "Needs second review"
     ]
     if low_confidence:
         st.dataframe(
             [
                 {
-                    "audio_id": case["audio_id"],
+                    "case_id": case.get("audio_id", case.get("clip_id_or_local_path", "public_case")),
                     "decision": case["reviewer_decision"],
                     "confidence": case["reviewer_confidence"],
                     "score": case["final_quality_score"],
-                    "severity": case["severity"],
+                    "severity": case.get("severity", "public_review"),
                 }
                 for case in low_confidence
             ],
@@ -122,10 +214,13 @@ def main() -> None:
         st.info("No low-confidence cases in the current filter.")
 
     st.subheader("Annotation Case Browser")
-    case_labels = [
-        f"{case['audio_id']} | {case['reviewer_decision']} | score {case['final_quality_score']}"
-        for case in filtered_cases
-    ]
+    case_labels = []
+    for index, case in enumerate(filtered_cases, start=1):
+        if "audio_id" in case:
+            case_labels.append(synthetic_case_label(case))
+        else:
+            case_labels.append(public_case_label(index, case))
+
     if not case_labels:
         st.warning("No cases match the current filters.")
         return
@@ -133,30 +228,69 @@ def main() -> None:
     selected_label = st.selectbox("Select case", case_labels)
     selected_case = filtered_cases[case_labels.index(selected_label)]
 
-    left, right = st.columns(2)
-    with left:
-        st.markdown("#### Original Transcript")
-        st.write(selected_case["transcript_original"])
-    with right:
-        st.markdown("#### Corrected Transcript")
-        st.write(selected_case["transcript_corrected"])
+    if "audio_id" in selected_case:
+        left, right = st.columns(2)
+        with left:
+            st.markdown("#### Original Transcript")
+            st.write(selected_case["transcript_original"])
+        with right:
+            st.markdown("#### Corrected Transcript")
+            st.write(selected_case["transcript_corrected"])
 
-    st.markdown("#### English Translation")
-    st.write(selected_case["english_translation"])
+        st.markdown("#### English Translation")
+        st.write(selected_case["english_translation"])
 
-    detail_cols = st.columns(3)
-    detail_cols[0].metric("Reviewer confidence", selected_case["reviewer_confidence"])
-    detail_cols[1].metric("Final quality score", selected_case["final_quality_score"])
-    detail_cols[2].metric("Severity", selected_case["severity"])
+        detail_cols = st.columns(3)
+        detail_cols[0].metric("Reviewer confidence", selected_case["reviewer_confidence"])
+        detail_cols[1].metric("Final quality score", selected_case["final_quality_score"])
+        detail_cols[2].metric("Severity", selected_case["severity"])
 
-    st.markdown("#### Review Notes")
-    st.write(f"**Pronunciation:** {selected_case['pronunciation_notes']}")
-    st.write(f"**Prosody:** {selected_case['prosody_notes']}")
-    st.write(f"**Accent / dialect:** {selected_case['accent_or_dialect_notes']}")
-    st.write(f"**Audio quality:** {selected_case['audio_quality_notes']}")
-    st.write(f"**Ambiguity:** {selected_case['ambiguity_notes']}")
-    st.write(f"**Cultural/context:** {selected_case['cultural_or_context_notes']}")
-    st.write(f"**Recommended action:** {selected_case['recommended_action']}")
+        st.markdown("#### Review Notes")
+        st.write(f"**Pronunciation:** {selected_case['pronunciation_notes']}")
+        st.write(f"**Prosody:** {selected_case['prosody_notes']}")
+        st.write(f"**Accent / dialect:** {selected_case['accent_or_dialect_notes']}")
+        st.write(f"**Audio quality:** {selected_case['audio_quality_notes']}")
+        st.write(f"**Ambiguity:** {selected_case['ambiguity_notes']}")
+        st.write(f"**Cultural/context:** {selected_case['cultural_or_context_notes']}")
+        st.write(f"**Recommended action:** {selected_case['recommended_action']}")
+    else:
+        st.markdown("#### Public Dataset Source")
+        st.write(f"**Dataset:** {selected_case['source_dataset']}")
+        st.write(f"**License:** {selected_case['source_license']}")
+        st.write(f"**Locale:** {selected_case['locale']}")
+        st.write(f"**Clip reference:** `{selected_case['clip_id_or_local_path']}`")
+        st.write(f"**Speaker metadata:** {selected_case['speaker_metadata_if_available']}")
+
+        audio_path = resolve_audio_path(selected_case["clip_id_or_local_path"])
+        if audio_path.exists():
+            st.audio(str(audio_path))
+        else:
+            st.info(
+                "Audio files are not committed to keep the repo lightweight. "
+                "Download Common Voice locally and regenerate the manifest to enable playback."
+            )
+
+        left, right = st.columns(2)
+        with left:
+            st.markdown("#### Original Sentence")
+            st.write(selected_case["original_sentence"])
+        with right:
+            st.markdown("#### Normalized Transcript")
+            st.write(selected_case["normalized_transcript"])
+
+        detail_cols = st.columns(3)
+        detail_cols[0].metric("Reviewer confidence", selected_case["reviewer_confidence"])
+        detail_cols[1].metric("Final quality score", selected_case["final_quality_score"])
+        detail_cols[2].metric("Decision", selected_case["reviewer_decision"])
+
+        st.markdown("#### Public Review Notes")
+        st.write(f"**Transcript:** {selected_case['transcript_review_notes']}")
+        st.write(f"**Pronunciation:** {selected_case['pronunciation_review_notes']}")
+        st.write(f"**Prosody:** {selected_case['prosody_review_notes']}")
+        st.write(f"**Accent / variation:** {selected_case['accent_or_variation_notes']}")
+        st.write(f"**Audio quality:** {selected_case['audio_quality_notes']}")
+        st.write(f"**Recording condition:** {selected_case['noise_or_recording_condition']}")
+        st.write(f"**Recommended action:** {selected_case['recommended_action']}")
 
 
 if __name__ == "__main__":

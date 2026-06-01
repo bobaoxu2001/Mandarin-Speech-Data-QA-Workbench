@@ -43,7 +43,23 @@ The dataset contains 30 synthetic but realistic Mandarin/English annotation case
 - Voice assistant commands and customer-service speech
 - Multi-turn context, ambiguous intent, and partial transcripts
 
-All examples are synthetic. The project does not use or claim access to proprietary audio data.
+The original 30-case set is synthetic and designed for controlled QA coverage. The project does not use or claim access to proprietary audio data.
+
+## Public Dataset Extension
+
+The folder `public_data_extension/` adds a public-data-backed review workflow for Mozilla Common Voice Chinese (China), `zh-CN`.
+
+Common Voice is used because it provides public speech recordings and transcripts suitable for speech recognition, voice technology research, and reviewer calibration. Mozilla Data Collective documents the Chinese (China) Common Voice Scripted Speech dataset under Creative Commons Zero v1.0 Universal, `CC0-1.0`.
+
+This extension keeps the project lightweight and responsible:
+
+- Raw audio clips are not committed to GitHub.
+- The repo includes metadata, local clip path placeholders, review examples, and reproducible download/sample instructions.
+- `src/prepare_common_voice_sample.py` can regenerate a 15-case local review manifest from a downloaded `validated.tsv`.
+- Synthetic and public dataset examples are clearly separated.
+- License, source, limitations, and responsible use are documented in `public_data_extension/license_notes.md`.
+
+This improves the project's relevance to AI Tutor - Chinese work because it moves beyond controlled examples into a workflow for real public Mandarin/Chinese voice clips, where reviewers must judge transcription accuracy, pronunciation, accent variation, prosody, noisy recordings, confidence, and audio quality.
 
 ## Annotation Schema
 
@@ -126,12 +142,13 @@ This case shows why Mandarin audio QA cannot rely on text similarity alone. The 
 
 ## Dashboard And Analysis Features
 
-`src/analyze_annotations.py` loads the JSONL file and reports:
+`src/analyze_annotations.py` loads the synthetic JSONL file and the public-data review JSONL file, then reports:
 
 - Total cases
 - Average quality score
+- Count by dataset group
 - Count by reviewer decision
-- Count by error type
+- Count by error or review category
 - Low-confidence cases
 - Cases requiring second review
 - Most frequent error categories
@@ -139,11 +156,14 @@ This case shows why Mandarin audio QA cannot rely on text similarity alone. The 
 
 `streamlit_app.py` provides an optional dashboard to:
 
+- Switch between `Synthetic QA Cases`, `Public Dataset Review Cases`, and `Combined View`
 - Browse annotation cases
 - Filter by reviewer decision
-- Filter by error type
+- Filter by error or review category
 - Filter by accent/dialect category
 - Compare original vs corrected transcript
+- Compare Common Voice original sentence vs normalized transcript
+- Review public dataset source, license, clip reference, and local audio availability
 - Review pronunciation, prosody, audio-quality, ambiguity, and cultural notes
 - View summary metrics
 - View error and decision distributions
@@ -194,7 +214,7 @@ pip install -r requirements.txt
 Run the analysis script:
 
 ```bash
-python src/analyze_annotations.py
+python3 src/analyze_annotations.py
 ```
 
 Run the Streamlit dashboard:
@@ -204,6 +224,20 @@ streamlit run streamlit_app.py
 ```
 
 The analysis script writes `output/annotation_summary.csv`.
+
+Prepare a local Common Voice sample after downloading the dataset:
+
+```bash
+python3 src/prepare_common_voice_sample.py /path/to/cv-corpus-*/zh-CN --sample-size 15
+```
+
+You can also pass the TSV directly:
+
+```bash
+python3 src/prepare_common_voice_sample.py /path/to/validated.tsv --sample-size 15
+```
+
+See `public_data_extension/download_instructions.md` for details.
 
 ## Project Structure
 
@@ -219,8 +253,16 @@ mandarin-speech-data-qa-workbench/
     error_taxonomy.md
     reviewer_workflow.md
     case_studies.md
+  public_data_extension/
+    README.md
+    data_dictionary.md
+    selected_cases_manifest.csv
+    real_audio_review_sample.jsonl
+    download_instructions.md
+    license_notes.md
   src/
     analyze_annotations.py
+    prepare_common_voice_sample.py
   streamlit_app.py
   requirements.txt
   screenshots/
@@ -230,8 +272,9 @@ mandarin-speech-data-qa-workbench/
 
 ## Limitations And Responsible Framing
 
-- The dataset is synthetic and intended for portfolio demonstration.
-- No real user audio, proprietary training data, or xAI/Grok data is included.
+- The original 30-case dataset is synthetic and intended for controlled portfolio demonstration.
+- The public dataset extension is designed for Mozilla Common Voice Chinese (China), but raw audio is not committed.
+- No xAI, Grok, private, scraped, or proprietary data is included.
 - The project demonstrates reviewer workflow design and speech data QA judgment, not deployed production model training.
-- The dashboard does not play audio because the samples are text-based synthetic cases.
+- The dashboard plays public dataset audio only when local Common Voice clips exist on the user's machine.
 - Real deployment would require actual audio files, privacy review, inter-annotator agreement measurement, and calibration across multiple reviewers.

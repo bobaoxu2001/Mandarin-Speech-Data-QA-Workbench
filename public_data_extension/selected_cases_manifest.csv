@@ -1,0 +1,16 @@
+case_id,source_dataset,source_license,locale,clip_id_or_local_path,original_sentence,speaker_metadata_if_available,local_audio_available,reviewer_decision,final_quality_score
+CV_ZH_001,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_001.mp3,今天的天气比昨天暖和一点。,not provided,false,Accept,4.8
+CV_ZH_002,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_002.mp3,请把这份文件发给王经理。,not provided,false,Accept with minor notes,4.4
+CV_ZH_003,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_003.mp3,我想预订明天上午九点的会议室。,not provided,false,Accept with minor notes,4.2
+CV_ZH_004,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_004.mp3,这个号码是一三八零二七六五四三二。,not provided,false,Revise transcript,3.9
+CV_ZH_005,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_005.mp3,上海虹桥火车站离这里远吗？,not provided,false,Accept with minor notes,4.1
+CV_ZH_006,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_006.mp3,麻烦你把音量调低一点。,not provided,false,Accept,4.7
+CV_ZH_007,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_007.mp3,我刚才没有听清楚最后一句话。,not provided,false,Needs second review,3.4
+CV_ZH_008,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_008.mp3,他今天下午可能会晚到十分钟。,not provided,false,Accept with minor notes,4.3
+CV_ZH_009,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_009.mp3,请确认一下收货地址是否正确。,not provided,false,Accept with minor notes,4.0
+CV_ZH_010,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_010.mp3,这句话的意思有点不太明确。,not provided,false,Accept,4.6
+CV_ZH_011,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_011.mp3,我需要重新上传身份证照片。,not provided,false,Accept with minor notes,4.2
+CV_ZH_012,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_012.mp3,请在六月十五号之前完成付款。,not provided,false,Revise transcript,3.8
+CV_ZH_013,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_013.mp3,这家店的服务态度还不错。,not provided,false,Accept with minor notes,4.5
+CV_ZH_014,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_014.mp3,系统提示网络连接失败。,not provided,false,Accept,4.8
+CV_ZH_015,Mozilla Common Voice Scripted Speech Chinese (China),CC0-1.0,zh-CN,clips/common_voice_zh-CN_sample_015.mp3,如果方便的话请给我回电话。,not provided,false,Needs second review,3.5
