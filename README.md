@@ -2,6 +2,24 @@
 
 Structured reviewer workflow for Mandarin speech/audio data quality evaluation, designed for AI voice model training and multilingual audio annotation tasks.
 
+## Project Snapshot
+
+| Area | What This Repo Includes |
+| --- | --- |
+| Controlled QA coverage | 30 synthetic controlled QA cases |
+| Public dataset workflow | 15 Common Voice public-data review templates |
+| Completed audio reviews | 5 completed local audio reviews documented without raw audio uploads |
+| Analysis tooling | Python JSONL validation + summary analysis |
+| Review dashboard | Streamlit dashboard with dataset/status filters |
+| Data responsibility | Responsible license/data handling with no proprietary or raw audio committed |
+
+## Recruiter Quick View
+
+- Demonstrates Mandarin speech judgment across transcription fidelity, ambiguity, and spoken meaning.
+- Shows transcription and pronunciation QA practices for Mandarin/Chinese speech samples.
+- Covers prosody, accent variation, audio quality, noisy speech, and reviewer confidence.
+- Adds a public dataset workflow using Mozilla Common Voice with responsible license and data handling.
+
 ## Why This Matters
 
 AI voice systems depend on high-quality speech data. Mandarin speech QA is especially sensitive because tone, accent variation, code-switching, word boundaries, politeness, pragmatic meaning, and noisy recording conditions can all change how an utterance should be transcribed or interpreted.

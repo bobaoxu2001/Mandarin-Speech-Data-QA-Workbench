@@ -2,6 +2,10 @@
 
 This folder is reserved for portfolio screenshots.
 
+## Included Screenshot
+
+- `dashboard_overview.png`: Streamlit dashboard overview showing the dataset selector, reviewer-decision filters, summary metrics, and decision distribution area.
+
 Suggested captures:
 
 - Streamlit dashboard summary metrics.
